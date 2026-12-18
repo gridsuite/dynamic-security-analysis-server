@@ -13,7 +13,7 @@ import com.powsybl.commons.report.ReportNodeJsonModule;
 import com.powsybl.dynamicsimulation.json.DynamicSimulationParametersJsonModule;
 import com.powsybl.security.dynamic.json.DynamicSecurityAnalysisJsonModule;
 import org.gridsuite.computation.ComputationConfig;
-import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
+import org.springframework.boot.jackson2.autoconfigure.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
@@ -31,7 +31,8 @@ public class RestClientConfig {
         MappingJackson2HttpMessageConverter messageConverter = new MappingJackson2HttpMessageConverter(objectMapper);
 
         return restClientBuilder
-                .messageConverters(converters -> converters.add(messageConverter))
+                .configureMessageConverters(convertersBuilder ->
+                        convertersBuilder.configureMessageConvertersList(converters -> converters.add(messageConverter)))
                 .build();
     }
 
